@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install playwright && playwright install --with-deps chromium
-      - run: python monitor.py
+      - run: python monitor.py --test
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           FK_STATE: ${{ secrets.FK_STATE }}
