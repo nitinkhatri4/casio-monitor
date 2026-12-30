@@ -1,4 +1,5 @@
 import os, sys, urllib.request
+import time
 from playwright.sync_api import sync_playwright
 
 URL = "https://www.flipkart.com/casio-w-218hc-8avdf-youth-digital-watch-men-women/p/itm709e6e80a490e?pid=WATGGYRQJTHENBDB"
@@ -51,8 +52,17 @@ if __name__ == "__main__":
         with open("state.json", "w") as f:
             f.write(os.environ["FK_STATE"])
         state = "state.json"
-    text = fetch(state)
-    status = classify(text, pin_expected=bool(state))
+    text, status = "", "UNKNOWN"
+    for attempt in range(3):
+        try:
+            text = fetch(state)
+            status = classify(text, pin_expected=bool(state))
+        except Exception as e:
+            text = str(e)
+        if status != "UNKNOWN":
+            break
+        if attempt < 2:
+            time.sleep(40)
     print(status)
     if status == "IN_STOCK":
         notify("Available now. Tap to open Flipkart.")
