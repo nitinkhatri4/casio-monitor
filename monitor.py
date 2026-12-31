@@ -2,8 +2,9 @@ import os, sys, urllib.request
 import time
 from playwright.sync_api import sync_playwright
 
-URL = "https://www.flipkart.com/casio-w-218hc-8avdf-youth-digital-watch-men-women/p/itm709e6e80a490e?pid=WATGGYRQJTHENBDB"
-MODEL = "w-218hc-8avdf"
+URL = "https://www.flipkart.com/timewear-338bbtg-new-track-number-dial-day-date-black-fabric-strap-analog-watch-men/p/itm6d93decfeb05c?pid=WATHKE5ZWSGZWZNG&lid=LSTWATHKE5ZWSGZWZNGV2NVHN&marketplace=FLIPKART&pageUID=1798721210238"
+# MODEL = "w-218hc-8avdf"
+MODEL = "338BBTG"
 OUT = ["sold out", "currently out of stock", "notify me", "coming soon",
        "currently unavailable", "not deliverable"]
 IN = ["buy now", "buy at ₹", "add to cart"]
@@ -63,7 +64,11 @@ if __name__ == "__main__":
             break
         if attempt < 2:
             time.sleep(40)
-    print(status)
+    # print(status)
+    main = text.lower().split("similar products")[0]
+    print(status,
+          "| out:", [s for s in OUT if s in main],
+          "| in:", [s for s in IN if s in main])
     if status == "IN_STOCK":
         notify("Available now. Tap to open Flipkart.")
     elif status == "UNKNOWN":
